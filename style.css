@@ -38,3 +38,23 @@ header{text-align:center;padding:14px 0 4px}
 footer{text-align:center;padding:14px 0 4px;font-size:11px;color:#b3aea7}
 footer a{color:#111110;text-decoration:none;font-weight:700}
 @media(max-width:420px){.ans{flex:1 1 100%}}
+
+/* ===== Desktop (>=768px) ===== */
+@media (min-width:768px){
+  main{max-width:680px;padding-top:48px;padding-bottom:48px}
+  .brand-logo{width:96px;margin-bottom:10px}
+  .logo{font-size:34px}
+  .tag{font-size:11px;margin-top:12px}
+  .question{font-size:30px;margin-bottom:34px}
+  .answers{gap:12px}
+  .ans{font-size:16px;padding:16px 20px;flex:1 1 40%}
+  .poster{width:280px;padding:26px 24px}
+  .poster .pt{font-size:24px}
+  .poster .mark{font-size:14px}
+  .screen{padding:40px 0}
+}
+@media (min-width:1200px){
+  main{max-width:760px}
+  .poster{width:320px}
+  .question{font-size:34px}
+}
