@@ -1,1 +1,1 @@
-var POSTERS={"Титаник":"posters/titanic.jpg","Славные парни":"posters/goodfellas.jpg","Суперперцы":"posters/superbad.jpg","Жизнь Пи":"posters/lifeofpi.jpg","Бойцовский клуб":"posters/fightclub.jpg","Пленники":"posters/prisoners.jpg","Однажды в Голливуде":"posters/oncehollywood.jpg"};
+var POSTERS={"Титаник":"posters/titanic.jpg","Славные парни":"posters/goodfellas.jpg","Суперперцы":"posters/superbad.jpg","Жизнь Пи":"posters/lifeofpi.jpg","Бойцовский клуб":"posters/fightclub.jpg","Пленницы":"posters/prisoners.jpg","Однажды в Голливуде":"posters/oncehollywood.jpg"};
