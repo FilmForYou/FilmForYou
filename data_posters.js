@@ -1,0 +1,1 @@
+var POSTERS={"Титаник":"posters/titanic.jpg","Славные парни":"posters/goodfellas.jpg","Суперперцы":"posters/superbad.jpg"};
