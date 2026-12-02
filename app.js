@@ -1,4 +1,22 @@
 
+/* ===== Theme toggle ===== */
+var LOGOS={light:'assets/logo-ffy-light.png',dark:'assets/logo-ffy-dark.png'};
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('ffy-theme',t)}catch(e){}
+  var logo=document.getElementById('brandLogo');
+  if(logo){logo.src=LOGOS[t==='dark'?'dark':'light'];}
+}
+(function(){
+  var saved='light';try{saved=localStorage.getItem('ffy-theme')||'light'}catch(e){}
+  if(!saved){saved=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  applyTheme(saved);
+  document.getElementById('themeToggle').addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+    applyTheme(cur==='dark'?'light':'dark');
+  });
+})();
+
 var answers={}; var stage=0; var app=document.getElementById('app'); var seenFilms={};
 var PALETTES=[["#111110","#f7f5f2","#e4e0da"],["#1a1a2e","#f7f5f2","#16213e"],["#24211f","#f2ede4","#d8cfc0"],["#0f1b1d","#eef2ef","#cfe0d8"],["#2b1d14","#f5ede0","#e0c9a8"],["#1d241b","#f0f2e9","#cfdcc5"],["#231d2b","#f2eef5","#d8cfe4"],["#12222b","#e9f0f2","#c3d6dd"]];
 function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
