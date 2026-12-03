@@ -28,6 +28,10 @@ function pick(i){answers[QUESTIONS[stage].k]=i; stage++;
  if(stage<QUESTIONS.length){renderQ();} else {showResult();}}
 function next(){renderQ();}
 function score(f){var s=0;for(var j=0;j<QUESTIONS.length;j++){var k=QUESTIONS[j].k;var a=answers[k];if(a===undefined)continue;if(f.m[j]&&f.m[j].indexOf(a)>-1){s+=2;if(k==="wild")s+=3;}else if(k==="wild"&&f.m[j]&&f.m[j].length>0){s-=2;}}return s;}
+
+function ratingBadge(label,val,cls,url){if(!val)return '';var b='<a class="rb '+cls+'"'+(url?' href="'+url+'" target="_blank" rel="noopener"':'')+'><span class="rb-s">'+label+'</span><span class="rb-v">'+val+'</span></a>';return b;}
+function ratingsRow(f){var r=f.r;if(!r)return '';var h='<div class="ratings">';if(r.rI){h+=ratingBadge('IMDb',r.rI,'rb-imdb',r.iI?'https://www.imdb.com/title/'+r.iI+'/':null);}if(r.rK){h+=ratingBadge('КП',r.rK,'rb-kp',r.iK?'https://www.kinopoisk.ru/film/'+r.iK+'/':null);}h+='</div>';return h;}
+
 function showResult(){
  var wildAns=answers["wild"];
   var scored=FILMS.map(function(f){return {f:f,s:score(f)+Math.random()*0.9}});
@@ -52,7 +56,7 @@ function showResult(){
    posterHtml='<img src="'+posterUrl+'" alt="'+pickF.t+' — постер" onerror="this.style.display=\'none\'">';
  }
  var stripes=''; for(var i=0;i<14;i++){stripes+='<div style="position:absolute;top:'+(i*26)+'px;left:0;width:100%;height:2px;background:'+p[2]+'"></div>';}
- app.innerHTML='<div class="qnum">Твой вечер</div><div class="posterwrap"><div class="film" id="fm"><div class="poster" style="background:'+p[0]+';color:'+p[1]+'">'+posterHtml+'<div class="stripes" style="background:'+p[2]+'"></div><div><div class="pt">'+pickF.t+'</div><div class="pu">'+pickF.y+'</div></div><div class="mark">@KULEBAN</div></div><div class="filmtitle">'+pickF.t+'</div><div class="filmyear">'+pickF.y+' · '+pickF.g+'</div><div class="filmdesc">'+pickF.d+'</div><div class="filmwhy">Подобрано под твои ответы: настроение, темп и компания. Кнопка ниже — ещё вариант.</div><div class="row"><button class="btn primary" onclick="showResult()">Другой вариант</button><button class="btn ghost" onclick="start()">Сначала</button></div></div></div>';
+ app.innerHTML='<div class="qnum">Твой вечер</div><div class="posterwrap"><div class="film" id="fm"><div class="poster" style="background:'+p[0]+';color:'+p[1]+'">'+posterHtml+'<div class="stripes" style="background:'+p[2]+'"></div><div><div class="pt">'+pickF.t+'</div><div class="pu">'+pickF.y+'</div></div><div class="mark">@KULEBAN</div></div><div class="filmtitle">'+pickF.t+'</div><div class="filmyear">'+pickF.y+' · '+pickF.g+'</div>'+ratingsRow(pickF)+'<div class="filmdesc">'+pickF.d+'</div><div class="filmwhy">Подобрано под твои ответы: настроение, темп и компания. Кнопка ниже — ещё вариант.</div><div class="row"><button class="btn primary" onclick="showResult()">Другой вариант</button><button class="btn ghost" onclick="start()">Сначала</button></div></div></div>';
  setTimeout(function(){document.getElementById('fm').classList.add('show')},80);}
 (function(){if(typeof POSTERS!=='undefined'){for(var k in POSTERS){var im=new Image();im.src=POSTERS[k];}}})();
 start();
