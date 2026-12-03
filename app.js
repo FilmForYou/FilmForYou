@@ -27,9 +27,17 @@ function renderQ(){var Q=QUESTIONS[stage];
 function pick(i){answers[QUESTIONS[stage].k]=i; stage++;
  if(stage<QUESTIONS.length){renderQ();} else {showResult();}}
 function next(){renderQ();}
-function score(f){var s=0;for(var j=0;j<QUESTIONS.length;j++){var k=QUESTIONS[j].k;var a=answers[k];if(a===undefined)continue;if(f.m[j]&&f.m[j].indexOf(a)>-1)s+=2;}return s;}
+function score(f){var s=0;for(var j=0;j<QUESTIONS.length;j++){var k=QUESTIONS[j].k;var a=answers[k];if(a===undefined)continue;if(f.m[j]&&f.m[j].indexOf(a)>-1){s+=2;if(k==="wild")s+=3;}else if(k==="wild"&&f.m[j]&&f.m[j].length>0){s-=2;}}return s;}
 function showResult(){
- var scored=FILMS.map(function(f){return {f:f,s:score(f)+Math.random()*0.9}});
+ var wildAns=answers["wild"];
+  var scored=FILMS.map(function(f){return {f:f,s:score(f)+Math.random()*0.9}});
+  if(wildAns!==undefined){
+    var matching=scored.filter(function(x){
+      var wt=(x.f.m[4]||[]);
+      return wt.indexOf(wildAns)>-1;
+    });
+    if(matching.length>=6){scored=matching;}
+  }
  scored.sort(function(a,b){return b.s-a.s});
  var fresh=scored.filter(function(x){return !seenFilms[x.f.t]});
  if(fresh.length===0){fresh=scored;seenFilms={};}
