@@ -148,3 +148,9 @@ html[data-theme="dark"] .goat{display:none}
 .snow{display:none}
 html[data-theme="dark"] .snow{display:block}
 @media (prefers-reduced-motion:reduce){.goat,.snow{display:none}}
+
+/* ===== brand logo as home button + back arrow ===== */
+.brand-logo-btn{cursor:pointer;transition:transform .15s ease}
+.brand-logo-btn:active{transform:scale(.92)}
+.qback{border:none;background:var(--card);color:var(--ink-soft);width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid var(--line);transition:transform .15s ease,background-color .15s ease;padding:0;line-height:1}
+.qback:active{transform:scale(.88)}
