@@ -35,10 +35,11 @@ var SCREEN='start';
 function goStart(){SCREEN='start';answers={};stage=0;seenFilms={};
  app.innerHTML='<div class="filmtitle" style="font-size:19px;text-align:left">Пять вопросов —<br>и мы найдём фильм,<br>который ты запомнишь.</div><div class="filmdesc" style="text-align:left;margin-top:12px;margin-left:0;max-width:none">Никакой банальщины: только кино со вкусом и характером.</div><div class="row" style="justify-content:flex-start"><button class="btn primary" onclick="goStart2()">Начать</button><button class="btn ghost" onclick="showFavScreen()">Избранное</button></div>';}
 function goStart2(){answers={};stage=0;renderQ();}
-function renderQ(){var Q=QUESTIONS[stage];
- app.innerHTML='<div class="qnum">0'+(stage+1)+' / 0'+QUESTIONS.length+'</div><div class="bar"><i style="width:'+(stage/QUESTIONS.length*100)+'%"></i></div><div class="question">'+Q.q+'</div><div class="answers">'+Q.a.map(function(t,i){return '<button class="ans" onclick="pick('+i+')">'+t+'</button>'}).join('')+'</div>';}
+function renderQ(){var Q=QUESTIONS[stage];var back_btn=(stage>0?'<button class="qback" aria-label="Назад" onclick="goBack()">&#8592;</button>':'');
+ app.innerHTML='<div class="qnum">0'+(stage+1)+' / 05'+back_btn+'</div><div class="bar"><i style="width:'+(stage/QUESTIONS.length*100)+'%"></i></div><div class="question">'+Q.q+'</div><div class="answers">'+Q.a.map(function(t,i){return '<button class="ans" onclick="pick('+i+')">'+t+'</button>'}).join('')+'</div>';}
 function pick(i){answers[QUESTIONS[stage].k]=i; stage++;
  if(stage<QUESTIONS.length){renderQ();} else {showResult();}}
+function goBack(){if(stage>0){stage--;delete answers[QUESTIONS[stage].k];renderQ();}}
 function next(){renderQ();}
 function score(f){var s=0;for(var j=0;j<QUESTIONS.length;j++){var k=QUESTIONS[j].k;var a=answers[k];if(a===undefined)continue;if(f.m[j]&&f.m[j].indexOf(a)>-1){s+=2;if(k==="wild")s+=3;}else if(k==="wild"&&f.m[j]&&f.m[j].length>0){s-=2;}}return s;}
 
