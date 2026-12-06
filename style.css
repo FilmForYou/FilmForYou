@@ -15,7 +15,7 @@ html{scroll-behavior:smooth}
 
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:'Manrope',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);transition:background .45s ease,color .45s ease;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+body{font-family:'Manrope',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);transition:color .45s ease;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
 main{position:relative;flex:1;width:100%;max-width:560px;margin:0 auto;padding:max(20px, env(safe-area-inset-top)) 22px max(20px, env(safe-area-inset-bottom));display:flex;flex-direction:column}
 header{text-align:center;padding:14px 0 4px}
 .brand-logo{display:block;width:72px;height:auto;margin:0 auto 6px;border-radius:10px}
@@ -27,7 +27,7 @@ header{text-align:center;padding:14px 0 4px}
 .bar i{display:block;height:100%;width:20%;background:var(--accent);transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .question{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(19px,5.4vw,26px);line-height:1.25;letter-spacing:-.01em;margin-bottom:28px}
 .answers{display:flex;flex-wrap:wrap;gap:9px}
-.ans{font-weight:600;font-size:14px;line-height:1.35;padding:13px 17px;border-radius:2px;border:none;border-left:2px solid var(--accent);background:var(--card);color:var(--ink);cursor:pointer;transition:all .15s ease;text-align:left;flex:1 1 45%;box-shadow:0 1px 0 rgba(17,17,16,.06)}
+.ans{font-weight:600;font-size:14px;line-height:1.35;padding:13px 17px;border-radius:2px;border:none;border-left:2px solid var(--accent);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease,border-color .15s ease;text-align:left;flex:1 1 45%;box-shadow:0 1px 0 rgba(17,17,16,.06)}
 .ans:hover{background:var(--accent);color:var(--accent-ink)}
 .ans:active{transform:scale(.97)}
 /* poster styles */
@@ -39,14 +39,14 @@ header{text-align:center;padding:14px 0 4px}
 .poster .pu{font-family:'Unbounded';font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:10px;position:relative;z-index:2;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .poster .stripes{position:absolute;right:-22px;top:-22px;width:90px;height:220%;transform:rotate(24deg);opacity:.14}
 .poster .mark{font-family:'Unbounded';font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;position:absolute;bottom:14px;left:14px;z-index:5;background:#111110;color:#f7f5f2;padding:7px 12px;border-radius:2px;box-shadow:0 4px 14px rgba(17,17,16,.35)}
-.film{opacity:0;transform:translateY(16px);transition:all .55s cubic-bezier(.2,.8,.2,1);width:100%;display:flex;flex-direction:column;align-items:center}
+.film{opacity:0;transform:translateY(16px);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s ease;width:100%;display:flex;flex-direction:column;align-items:center}
 .film.show{opacity:1;transform:none}
 .filmtitle{font-family:'Unbounded';font-weight:700;font-size:clamp(20px,5.4vw,25px);line-height:1.2;text-align:center;margin-top:20px;letter-spacing:-.01em}
 .filmyear{color:#a6a29b;font-size:12.5px;text-align:center;margin-top:8px;letter-spacing:.14em;text-transform:uppercase}
 .filmdesc{color:var(--ink-soft);font-size:14.5px;line-height:1.62;text-align:center;margin-top:14px;max-width:420px;margin-left:auto;margin-right:auto}
 .filmwhy{margin:18px auto 0;padding:13px 15px;border-left:2px solid var(--accent);background:var(--card);font-size:13px;line-height:1.55;color:var(--ink-soft);text-align:left;max-width:420px}
 .row{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-.btn{font-family:'Unbounded';font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:999px;border:none;cursor:pointer;transition:all .15s}
+.btn{font-family:'Unbounded';font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:999px;border:none;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.primary:active{transform:scale(.96)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
@@ -111,7 +111,7 @@ html[data-theme="dark"] .rb-kp{background:#f50;color:#fff}
 html[data-theme="light"] .snow{opacity:.9;box-shadow:0 0 3px rgba(120,130,140,.35);background:#fff}
 
 /* ===== Favorites ===== */
-.fav-btn{position:absolute;top:14px;right:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:none;background:rgba(17,17,16,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .18s cubic-bezier(.3,1.4,.4,1),background .3s,color .3s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fav-btn{position:absolute;top:14px;right:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:none;background:rgba(17,17,16,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.4,.4,1),background .3s,color .3s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .fav-btn:active{transform:scale(.88)}
 .fav-btn svg{pointer-events:none}
 .fav-btn.favd{background:#e5484d;color:#fff}
@@ -137,7 +137,7 @@ html[data-theme="light"] .snow{opacity:.9;box-shadow:0 0 3px rgba(120,130,140,.3
 @media (prefers-reduced-motion:reduce){.fav-item,.fav-btn.pop{transition:none;animation:none}}
 
 /* ===== NY 2027: fire goats in light, snow in dark — CSS decides, toggle-safe ===== */
-.goat{position:fixed;top:-34px;line-height:1;pointer-events:none;z-index:1;transform-origin:50% 50%;color:#c9503c;animation-name:goatFall;animation-timing-function:linear;animation-iteration-count:infinite;}
+.goat{contain:style;position:fixed;top:-34px;line-height:1;pointer-events:none;z-index:1;transform-origin:50% 50%;color:#c9503c;animation-name:goatFall;animation-timing-function:linear;animation-iteration-count:infinite;}
 .goat::after{content:'\1F410';display:inline-block;animation-name:goatSway;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-duration:var(--sw,3.4s);animation-direction:alternate;text-shadow:0 0 6px rgba(201,80,60,.25)}
 .goat:nth-child(3n){color:#b7402f}
 .goat:nth-child(4n+1){color:#e05d4b}
