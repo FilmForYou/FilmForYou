@@ -136,15 +136,16 @@ html[data-theme="light"] .snow{opacity:.9;box-shadow:0 0 3px rgba(120,130,140,.3
 .fav-item .ratings{margin:2px 0 0}
 @media (prefers-reduced-motion:reduce){.fav-item,.fav-btn.pop{transition:none;animation:none}}
 
-/* ===== NY 2027: fire goats in light theme ===== */
-.goat{position:fixed;top:-30px;line-height:1;pointer-events:none;z-index:1;transform-origin:50% 50%;color:#c9503c;animation-name:goatFall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
-.goat::after{content:'\1F410';display:inline-block;animation-name:goatSway,goatGlow;animation-iteration-count:infinite,infinite;animation-timing-function:ease-in-out,ease-in-out;animation-direction:alternate,normal;animation-duration:var(--sw,3.4s),var(--gl,2.9s)}
+/* ===== NY 2027: fire goats in light, snow in dark — CSS decides, toggle-safe ===== */
+.goat{position:fixed;top:-34px;line-height:1;pointer-events:none;z-index:1;transform-origin:50% 50%;color:#c9503c;animation-name:goatFall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.goat::after{content:'\1F410';display:inline-block;animation-name:goatSway,goatGlow;animation-iteration-count:infinite,infinite;animation-timing-function:ease-in-out,ease-in-out;animation-duration:var(--sw,3.4s),var(--gl,2.9s);animation-direction:alternate,normal}
 .goat:nth-child(3n){color:#b7402f}
 .goat:nth-child(4n+1){color:#e05d4b}
-@keyframes goatFall{from{transform:translate3d(0,-30px,0)}to{transform:translate3d(0,112vh,0)}}
+@keyframes goatFall{from{transform:translate3d(0,-34px,0)}to{transform:translate3d(0,112vh,0)}}
 @keyframes goatSway{from{transform:translateX(calc(var(--dx)*-.5)) rotate(calc(var(--rot)*-1))}to{transform:translateX(calc(var(--dx)*.5)) rotate(var(--rot))}}
-@keyframes goatGlow{0%,100%{text-shadow:0 0 4px rgba(201,80,60,.22)}50%{text-shadow:0 0 13px rgba(230,93,75,.55),0 0 30px rgba(230,93,75,.22)}}
-.goat:nth-child(odd){--sw:3.2s;--gl:2.6s}
-.goat:nth-child(even){--sw:4.1s;--gl:3.3s}
+@keyframes goatGlow{0%,100%{color:#c9503c;text-shadow:0 0 4px rgba(201,80,60,.25)}50%{color:#e05d4b;text-shadow:0 0 12px rgba(230,93,75,.5),0 0 28px rgba(230,93,75,.2)}}
+/* who falls when: goats only in light, snow only in dark */
 html[data-theme="dark"] .goat{display:none}
-@media (prefers-reduced-motion:reduce){.goat{display:none}}
+.snow{display:none}
+html[data-theme="dark"] .snow{display:block}
+@media (prefers-reduced-motion:reduce){.goat,.snow{display:none}}
