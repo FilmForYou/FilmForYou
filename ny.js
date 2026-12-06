@@ -1,7 +1,7 @@
 /* NY 2027 — holiday skin for FilmForYou. Renders snow AND goats once; CSS shows goats in light, snow in dark. Toggle-safe, zero listeners. */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var N=window.innerWidth<600 ? 12 : 18, D=document.createDocumentFragment();
+  var N=window.innerWidth<600 ? 8 : 12, D=document.createDocumentFragment();
   for(var i=0;i<N;i++){
     var g=document.createElement('i');
     g.className='goat';
