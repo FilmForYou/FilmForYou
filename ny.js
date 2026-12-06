@@ -1,18 +1,21 @@
-/* NY 2027 — holiday skin for FilmForYou. Fire goats in light, snow in dark. Re-renders on theme toggle. */
+/* NY 2027 — holiday skin for FilmForYou. Fire goats in light, snow in dark. Theme-aware re-render. */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MODE=null;
   function current(){
-    return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light';
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t==='dark') return 'dark';
+    return 'light';
   }
   function clear(){
-    var old=document.querySelectorAll('body > .goat, body > .snow');
-    for(var i=0;i<old.length;i++) old[i].parentNode.removeChild(old[i]);
+    var old=document.querySelectorAll('.goat, .snow');
+    for(var i=0;i<old.length;i++) if(old[i].parentNode) old[i].parentNode.removeChild(old[i]);
   }
   function render(){
     clear();
-    var mode=current();
+    MODE=current();
     var N=window.innerWidth<600 ? 14 : 20, D=document.createDocumentFragment();
-    if(mode==='light'){
+    if(MODE==='light'){
       for(var i=0;i<N;i++){
         var g=document.createElement('i');
         g.className='goat';
@@ -44,8 +47,12 @@
     document.body.appendChild(D);
   }
   render();
+  /* theme-aware: poll cheap; re-render only when theme actually changed */
+  setInterval(function(){
+    if(current()!==MODE) render();
+  },300);
+  /* instant reaction when possible */
   new MutationObserver(function(){
-    clearTimeout(window.__nyT);
-    window.__nyT=setTimeout(render,60);
+    setTimeout(function(){ if(current()!==MODE) render(); },50);
   }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
