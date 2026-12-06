@@ -1,1 +1,41 @@
-PLACEHOLDER_HTML
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Фильм под вечер — подборка из 5 вопросов</title>
+<meta name="description" content="Подборка фильмов: 5 вопросов — и тебе подберут фильм. Или ты можешь выбрать сам. Никаких обещаний, но мы постарались найти лучший фильм под вечер.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/logo-ffy-dark.png">
+<link rel="apple-touch-icon" href="assets/logo-ffy-dark.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><span class="tt-track"><span class="tt-knob"><svg class="tt-ico-sun" viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/></g></svg><svg class="tt-ico-moon" viewBox="0 0 24 24" width="13" height="13"><path d="M20 13A8.5 8.5 0 1 1 11 4a7 7 0 0 0 9 9z" fill="currentColor"/></svg></span></span></button>
+  <header>
+    <img class="brand-logo" id="brandLogo" src="assets/logo-ffy-light.png" alt="FFY — FilmForYou">
+    <div class="logo">FilmForYou</div>
+    <div class="tag">FFY · подбора @kuleban</div>
+    <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ny-tag" id="nyTag"></div>
+
+  </header>
+  <div class="screen" id="app"></div>
+  <footer>© FilmForYou</footer>
+</main>
+<script src="data_questions.js"></script>
+<script src="data_films.js"></script>
+<script src="data_posters.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var t = document.getElementById('nyTag');
+  if (t) t.innerHTML = 'С Наступающим 2027 🎄 ищем фильм под ёлку';
+})();
+</script>
+<script src="ny.js"></script>
+</body>
+</html>
