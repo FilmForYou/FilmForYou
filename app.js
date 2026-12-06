@@ -20,8 +20,21 @@ function applyTheme(t){
 var answers={}; var stage=0; var app=document.getElementById('app'); var seenFilms={};
 var PALETTES=[["#111110","#f7f5f2","#e4e0da"],["#1a1a2e","#f7f5f2","#16213e"],["#24211f","#f2ede4","#d8cfc0"],["#0f1b1d","#eef2ef","#cfe0d8"],["#2b1d14","#f5ede0","#e0c9a8"],["#1d241b","#f0f2e9","#cfdcc5"],["#231d2b","#f2eef5","#d8cfe4"],["#12222b","#e9f0f2","#c3d6dd"]];
 function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
-function start(){answers={};stage=0;seenFilms={};
- app.innerHTML='<div class="filmtitle" style="font-size:19px;text-align:left">Пять вопросов —<br>и мы найдём фильм,<br>который ты запомнишь.</div><div class="filmdesc" style="text-align:left;margin-top:12px;margin-left:0;max-width:none">Никакой банальщины: только кино со вкусом и характером.</div><div class="row" style="justify-content:flex-start"><button class="btn primary" onclick="next()">Начать</button></div>';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+/* ===== Favorites (localStorage) ===== */
+var FAV_KEY='ffy-favorites';
+function getFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY))||[]}catch(e){return[]}}
+function saveFavs(list){try{localStorage.setItem(FAV_KEY,JSON.stringify(list))}catch(e){}}
+function isFav(t){return getFavs().some(function(x){return x.t===t})}
+function addFav(f){var l=getFavs();if(!l.some(function(x){return x.t===f.t})){l.unshift({t:f.t,y:f.y,g:f.g,iI:f.r&&f.r.iI,iIv:f.r&&f.r.rI,iK:f.r&&f.r.iK,iKv:f.r&&f.r.rK});saveFavs(l);}}
+function removeFav(t){saveFavs(getFavs().filter(function(x){return x.t!==t}))}
+
+/* screens */
+var SCREEN='start';
+function goStart(){SCREEN='start';answers={};stage=0;seenFilms={};
+ app.innerHTML='<div class="filmtitle" style="font-size:19px;text-align:left">Пять вопросов —<br>и мы найдём фильм,<br>который ты запомнишь.</div><div class="filmdesc" style="text-align:left;margin-top:12px;margin-left:0;max-width:none">Никакой банальщины: только кино со вкусом и характером.</div><div class="row" style="justify-content:flex-start"><button class="btn primary" onclick="goStart2()">Начать</button><button class="btn ghost" onclick="showFavScreen()">Избранное</button></div>';}
+function goStart2(){answers={};stage=0;renderQ();}
 function renderQ(){var Q=QUESTIONS[stage];
  app.innerHTML='<div class="qnum">0'+(stage+1)+' / 0'+QUESTIONS.length+'</div><div class="bar"><i style="width:'+(stage/QUESTIONS.length*100)+'%"></i></div><div class="question">'+Q.q+'</div><div class="answers">'+Q.a.map(function(t,i){return '<button class="ans" onclick="pick('+i+')">'+t+'</button>'}).join('')+'</div>';}
 function pick(i){answers[QUESTIONS[stage].k]=i; stage++;
@@ -32,6 +45,7 @@ function score(f){var s=0;for(var j=0;j<QUESTIONS.length;j++){var k=QUESTIONS[j]
 function ratingBadge(label,val,cls,url){if(!val)return '';var b='<a class="rb '+cls+'"'+(url?' href="'+url+'" target="_blank" rel="noopener"':'')+'><span class="rb-s">'+label+'</span><span class="rb-v">'+val+'</span></a>';return b;}
 function ratingsRow(f){var r=f.r;if(!r)return '';var h='<div class="ratings">';if(r.rI){h+=ratingBadge('IMDb',r.rI,'rb-imdb',r.iI?'https://www.imdb.com/title/'+r.iI+'/':null);}if(r.rK){h+=ratingBadge('КП',r.rK,'rb-kp',r.iK?'https://www.kinopoisk.ru/film/'+r.iK+'/':null);}h+='</div>';return h;}
 
+/* ===== Result with heart ===== */
 function showResult(){
  var wildAns=answers["wild"];
   var scored=FILMS.map(function(f){return {f:f,s:score(f)+Math.random()*0.9}});
@@ -53,10 +67,74 @@ function showResult(){
  var posterUrl=(typeof POSTERS!=='undefined')?POSTERS[pickF.t]:null;
  var posterHtml='';
  if(posterUrl){
-   posterHtml='<img src="'+posterUrl+'" alt="'+pickF.t+' — постер" onerror="this.style.display=\'none\'">';
+   posterHtml='<img src="'+posterUrl+'" alt="'+esc(pickF.t)+' — постер" onerror="this.style.display=\'none\'">';
  }
- var stripes=''; for(var i=0;i<14;i++){stripes+='<div style="position:absolute;top:'+(i*26)+'px;left:0;width:100%;height:2px;background:'+p[2]+'"></div>';}
- app.innerHTML='<div class="qnum">Твой вечер</div><div class="posterwrap"><div class="film" id="fm"><div class="poster" style="background:'+p[0]+';color:'+p[1]+'">'+posterHtml+'<div class="stripes" style="background:'+p[2]+'"></div><div><div class="pt">'+pickF.t+'</div><div class="pu">'+pickF.y+'</div></div><div class="mark">@KULEBAN</div></div><div class="filmtitle">'+pickF.t+'</div><div class="filmyear">'+pickF.y+' · '+pickF.g+'</div>'+ratingsRow(pickF)+'<div class="filmdesc">'+pickF.d+'</div><div class="filmwhy">Подобрано под твои ответы: настроение, темп и компания. Кнопка ниже — ещё вариант.</div><div class="row"><button class="btn primary" onclick="showResult()">Другой вариант</button><button class="btn ghost" onclick="start()">Сначала</button></div></div></div>';
+ var fav=isFav(pickF.t);
+ app.innerHTML='<div class="qnum">Твой вечер</div><div class="posterwrap"><div class="film" id="fm"><div class="poster" style="background:'+p[0]+';color:'+p[1]+'">'+posterHtml+'<div class="stripes" style="background:'+p[2]+'"></div><div><div class="pt">'+esc(pickF.t)+'</div><div class="pu">'+pickF.y+'</div></div><div class="mark">@KULEBAN</div></div><button class="fav-btn'+(fav?' favd':'')+'" id="favBtn" onclick="toggleFav(this)" data-t="'+esc(pickF.t)+'" aria-label="В Избранное"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-7.5-4.7-10-9.3C.6 8 2.4 4.6 5.8 4.2c2-.2 3.9.8 4.9 2.4h2.6c1-1.6 2.9-2.6 4.9-2.4 3.4.4 5.2 3.8 3.8 7.5C19.5 16.3 12 21 12 21z" fill="currentColor" opacity=".25"/><path d="M12 21s-7.5-4.7-10-9.3C.6 8 2.4 4.6 5.8 4.2c2-.2 3.9.8 4.9 2.4h2.6c1-1.6 2.9-2.6 4.9-2.4 3.4.4 5.2 3.8 3.8 7.5C19.5 16.3 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div><div class="filmtitle">'+esc(pickF.t)+'</div><div class="filmyear">'+pickF.y+' · '+esc(pickF.g)+'</div>'+ratingsRow(pickF)+'<div class="filmdesc">'+esc(pickF.d)+'</div><div class="filmwhy">Подобрано под твои ответы: настроение, темп и компания. Кнопка ниже — ещё вариант.</div><div class="row"><button class="btn primary" onclick="showResult()">Другой вариант</button><button class="btn ghost" onclick="goStart()">Сначала</button></div></div>';
  setTimeout(function(){document.getElementById('fm').classList.add('show')},80);}
+
+function toggleFav(btn){
+  var t=btn.getAttribute('data-t');
+  if(isFav(t)){removeFav(t);btn.classList.remove('favd');}
+  else{
+    var f=FILMS.find(function(x){return x.t===t});
+    if(f)addFav(f);
+    btn.classList.add('favd');
+    btn.classList.add('pop');
+    setTimeout(function(){btn.classList.remove('pop')},400);
+  }
+}
+
+/* ===== Favorites screen ===== */
+function showFavScreen(){
+  SCREEN='fav';
+  var favs=getFavs();
+  var h='<div class="qnum">Избранное</div>';
+  if(favs.length===0){
+    h+='<div class="fav-empty"><div class="fav-empty-ico">🍿</div><div class="fav-empty-title">Здесь пока пусто</div><div class="fav-empty-text">Нажми на сердечко на карточке фильма — и он сохранится здесь. Список не пропадёт: он остаётся между запусками.</div><button class="btn primary" onclick="goStart()">К подборке</button></div>';
+    app.innerHTML=h;return;
+  }
+  h+='<div class="fav-list">';
+  favs.forEach(function(x){
+    var posterUrl=(typeof POSTERS!=='undefined')?POSTERS[x.t]:null;
+    var ph=posterUrl?'<img src="'+posterUrl+'" alt="'+esc(x.t)+'" onerror="this.style.display=\'none\'">':'<div class="fav-poster-ph"></div>';
+    var rat='';
+    if(x.iIv){rat+=ratingBadge('IMDb',x.iIv,'rb-imdb',x.iI?'https://www.imdb.com/title/'+x.iI+'/':null);}
+    if(x.iKv){rat+=ratingBadge('КП',x.iKv,'rb-kp',x.iK?'https://www.kinopoisk.ru/film/'+x.iK+'/':null);}
+    if(rat){rat='<div class="ratings">'+rat+'</div>';}
+    h+='<div class="fav-item" data-t="'+esc(x.t)+'"><div class="fav-poster">'+ph+'</div><div class="fav-info"><div class="fav-t">'+esc(x.t)+'</div><div class="fav-y">'+x.y+' · '+esc(x.g)+'</div>'+rat+'<div class="fav-actions"><button class="btn ghost sm" onclick="unfav(this)" data-t="'+esc(x.t)+'">Убрать</button></div></div></div>';
+  });
+  h+='</div><div class="row" style="margin-top:18px"><button class="btn ghost" onclick="goStart()">К подборке</button></div>';
+  app.innerHTML=h;
+}
+function unfav(btn){
+  var t=btn.getAttribute('data-t');
+  var item=btn.closest('.fav-item');
+  removeFav(t);
+  if(item){
+    item.classList.add('removing');
+    setTimeout(function(){if(getFavs().length===0){showFavScreen();}else{item.remove();updateFavCount();}},280);
+  }
+}
+function updateFavCount(){}
+
+/* swipe-to-delete on fav items */
+(function(){
+  document.addEventListener('touchstart',function(e){
+    var it=e.target.closest?e.target.closest('.fav-item'):null;if(!it)return;
+    it._sx=e.touches[0].clientX;it._sy=e.touches[0].clientY;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    var it=e.target.closest?e.target.closest('.fav-item'):null;if(!it||it._sx===undefined)return;
+    var dx=e.touches[0].clientX-it._sx,dy=e.touches[0].clientY-it._sy;
+    if(Math.abs(dx)>Math.abs(dy)){it._swipe=dx;}
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    var it=e.target.closest?e.target.closest('.fav-item'):null;if(!it)return;
+    if(it._swipe<-70){unfavItem(it);}it._swipe=0;it._sx=undefined;
+  },{passive:true});
+})();
+function unfavItem(it){var t=it.getAttribute('data-t');removeFav(t);it.classList.add('removing');setTimeout(function(){if(getFavs().length===0){showFavScreen();}else{it.remove();}},280);}
+
 (function(){if(typeof POSTERS!=='undefined'){for(var k in POSTERS){var im=new Image();im.src=POSTERS[k];}}})();
-start();
+goStart();
