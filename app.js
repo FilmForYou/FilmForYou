@@ -30,6 +30,14 @@ function isFav(t){return getFavs().some(function(x){return x.t===t})}
 function addFav(f){var l=getFavs();if(!l.some(function(x){return x.t===f.t})){l.unshift({t:f.t,y:f.y,g:f.g,iI:f.r&&f.r.iI,iIv:f.r&&f.r.rI,iK:f.r&&f.r.iK,iKv:f.r&&f.r.rK});saveFavs(l);SB.pushFav(l[0]);}}
 function removeFav(t){saveFavs(getFavs().filter(function(x){return x.t!==t}));SB.pullFavs();}
 
+function toast(msg){
+  var t=document.createElement('div');
+  t.className='ffy-toast';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(function(){t.classList.add('show')},10);
+  setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove()},300)},2600);
+}
 /* ===== Supabase auth + sync ===== */
 var SB=(function(){
   var URL='https://ftzgxahowhjatqoubmqe.supabase.co', KEY='sb_publishable_3xTxE797BzF8TAT3KCMAxw_Lzd4DZG-';
