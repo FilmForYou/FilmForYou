@@ -293,5 +293,4 @@ function updateFavCount(){}
 })();
 function unfavItem(it){var t=it.getAttribute('data-t');removeFav(t);it.classList.add('removing');setTimeout(function(){if(getFavs().length===0){showFavScreen();}else{it.remove();}},280);}
 
-(function(){if(typeof POSTERS!=='undefined'){for(var k in POSTERS){var im=new Image();im.src=POSTERS[k];}}})();
 goStart();

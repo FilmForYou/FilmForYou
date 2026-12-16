@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Фильм под вечер — подборка из 5 вопросов</title>
 <meta name="description" content="Подборка фильмов: 5 вопросов — и тебе подберут фильм. Или ты можешь выбрать сам. Никаких обещаний, но мы постарались найти лучший фильм под вечер.">
+<link rel="preload" href="assets/fonts/Manrope-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Unbounded-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="icon" type="image/png" href="assets/logo-ffy-dark.png">
 <link rel="apple-touch-icon" href="assets/logo-ffy-dark.png">
@@ -25,16 +27,16 @@
   <div class="screen" id="app"></div>
   <footer>© FilmForYou</footer>
 </main>
-<script src="data_questions.js"></script>
-<script src="data_films.js?v=kpfix"></script>
-<script src="data_posters.js"></script>
-<script src="app.js?v=cat1"></script>
+<script src="data_questions.js" defer></script>
+<script src="data_films.js?v=kpfix" defer></script>
+<script src="data_posters.js" defer></script>
+<script src="app.js?v=cat1" defer></script>
 <script>
 (function(){
   var t = document.getElementById('nyTag');
   if (t) t.innerHTML = 'С Наступающим 2027 🎄 ищем фильм под ёлку';
 })();
 </script>
-<script src="ny.js"></script>
+<script src="ny.js" defer></script>
 </body>
 </html>
