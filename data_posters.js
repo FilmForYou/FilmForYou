@@ -127,5 +127,16 @@ var POSTERS={
 "Бриллиантовая рука":"posters/brilliantovayaruka.webp",
 "Пираты Карибского моря: Проклятие «Чёрной жемчужины»":"posters/piratykaribskogomoryaproklyatiechernoizh.webp",
 "Хатико: Самый верный друг":"posters/hatiko.webp",
-"Звёздные войны: Эпизод 5 — Империя наносит ответный удар":"posters/zvezdnyevoinyepizod5imperiyananositotvet.webp"
+"Звёздные войны: Эпизод 5 — Империя наносит ответный удар":"posters/zvezdnyevoinyepizod5imperiyananositotvet.webp",
+"Бегущий по лезвию 2049":"posters/beguschiypolezviyu2049.webp",
+"Олдбой":"posters/oldboy.webp",
+"Реинкарнация":"posters/reinkarnatsiya.webp",
+"Донни Дарко":"posters/donnidarko.webp",
+"Сталкер":"posters/stalker.webp",
+"Иди и смотри":"posters/idiismotri.webp",
+"Сияние":"posters/siyanie.webp",
+"Лабиринт Фавна":"posters/labirintfavna.webp",
+"Придорожное заведение":"posters/pridorozhnoezavedenie.webp",
+"Магия лунного света":"posters/magiyalunnogosveta.webp",
+"Барри Линдон":"posters/barrilindon.webp"
 };
