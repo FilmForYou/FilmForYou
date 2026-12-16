@@ -38,6 +38,81 @@ function toast(msg){
   setTimeout(function(){t.classList.add('show')},10);
   setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove()},300)},2600);
 }
+
+/* ===== Catalog ===== */
+var CAT={q:'',g:''};
+function allGenres(){
+  var s={};
+  FILMS.forEach(function(f){String(f.g||'').split(',').forEach(function(x){x=x.trim();if(x)s[x]=1;});});
+  return Object.keys(s).sort();
+}
+function catFiltered(){
+  var q=CAT.q.trim().toLowerCase(), g=CAT.g;
+  return FILMS.filter(function(f){
+    var okG=!g||String(f.g||'').toLowerCase().indexOf(g.toLowerCase())>-1;
+    var okQ=!q||f.t.toLowerCase().indexOf(q)>-1||String(f.d||'').toLowerCase().indexOf(q)>-1;
+    return okG&&okQ;
+  });
+}
+function showCatalog(){
+  SCREEN='catalog';CAT.q='';CAT.g='';
+  renderCatalog();
+}
+function renderCatalog(){
+  var genres=allGenres();
+  var chips=genres.map(function(x){return '<button class="chip'+(CAT.g===x?' on':'')+'" onclick="setCatGenre(\''+x.replace(/'/g,"\\'")+'\')">'+x+'</button>';}).join('');
+  var list=catFiltered();
+  var h='<div class="qnum">Каталог<span class="cat-count">'+list.length+' из '+FILMS.length+'</span></div>';
+  h+='<div class="cat-search"><input id="catQ" class="auth-input" type="search" placeholder="Поиск по названию или описанию…" value="'+esc(CAT.q)+'" oninput="setCatQ(this.value)"></div>';
+  h+='<div class="chips">'+chips+'<button class="chip'+(CAT.g?'':' on')+'" onclick="setCatGenre(\'\')">Все жанры</button></div>';
+  if(list.length===0){
+    h+='<div class="fav-empty"><div class="fav-empty-ico">🔎</div><div class="fav-empty-title">Ничего не нашлось</div><div class="fav-empty-text">Попробуй изменить запрос или сбросить фильтр.</div><div class="row"><button class="btn" onclick="catClear()">Очистить поиск</button><button class="btn ghost" onclick="catClearAll()">Сбросить всё</button></div></div>';
+  } else {
+    h+='<div class="cat-grid">';
+    list.forEach(function(f){
+      var p=(typeof POSTERS!=='undefined')?POSTERS[f.t]:null;
+      h+='<div class="cat-card" onclick="showFilm(\''+f.t.replace(/'/g,"\\'")+'\')">';
+      h+=p?'<img class="cat-poster" src="'+p+'" alt="'+esc(f.t)+'" loading="lazy">':'<div class="cat-poster cat-poster-empty">🎬</div>';
+      h+='<div class="cat-info"><div class="cat-title">'+esc(f.t)+'</div><div class="cat-meta">'+f.y+' · '+esc(f.g)+'</div></div></div>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="goStart()">На главную</button></div>';
+  app.innerHTML=h;
+  var inp=document.getElementById('catQ');
+  if(inp&&CAT.q===''){try{inp.focus()}catch(e){}}
+}
+function setCatQ(v){CAT.q=v;var el=document.activeElement;renderCatalog();var inp=document.getElementById('catQ');if(inp&&el&&el.id==='catQ'){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}}}
+function setCatGenre(g){CAT.g=(CAT.g===g?'':g);renderCatalog();}
+function catClear(){CAT.q='';renderCatalog();}
+function catClearAll(){CAT.q='';CAT.g='';renderCatalog();}
+function showFilm(title){
+  var f=null;
+  for(var i=0;i<FILMS.length;i++){if(FILMS[i].t===title){f=FILMS[i];break;}}
+  if(!f){return;}
+  SCREEN='film';
+  var p=(typeof POSTERS!=='undefined')?POSTERS[f.t]:null;
+  var h='<div class="qnum"><button class="qback" aria-label="Назад" onclick="showCatalog()">←</button>Фильм</div>';
+  h+='<div class="film-card">';
+  if(p){h+='<img class="film-poster" src="'+p+'" alt="'+esc(f.t)+' — постер">';}
+  h+='<div class="film-body"><div class="filmtitle">'+esc(f.t)+'</div>';
+  h+='<div class="film-meta">'+f.y+' · '+esc(f.g)+'</div>';
+  h+=ratingsRow(f);
+  h+='<div class="filmdesc">'+esc(f.d)+'</div>';
+  h+='<div class="row"><button class="btn '+(isFav(f.t)?'':'primary')+'" onclick="toggleFavFromFilm(\''+f.t.replace(/'/g,"\\'")+'\')">'+(isFav(f.t)?'💔 Убрать из избранного':'❤️ В избранное')+'</button></div>';
+  h+='</div></div>';
+  h+='<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="showCatalog()">← К каталогу</button></div>';
+  app.innerHTML=h;
+}
+function toggleFavFromFilm(title){
+  var f=null;
+  for(var i=0;i<FILMS.length;i++){if(FILMS[i].t===title){f=FILMS[i];break;}}
+  if(!f){return;}
+  if(isFav(f.t)){removeFav(f.t);toast('Убрано из избранного');}
+  else{addFav(f);toast('Добавлено в избранное');}
+  showFilm(f.t);
+}
+
 /* ===== Supabase auth + sync ===== */
 var SB=(function(){
   var URL='https://ftzgxahowhjatqoubmqe.supabase.co', KEY='sb_publishable_3xTxE797BzF8TAT3KCMAxw_Lzd4DZG-';
@@ -114,7 +189,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.getElemen
 /* screens */
 var SCREEN='start';
 function goStart(){SCREEN='start';answers={};stage=0;seenFilms={};
- app.innerHTML='<div class="filmtitle" style="font-size:19px;text-align:left">Пять вопросов —<br>и мы найдём фильм,<br>который ты запомнишь.</div><div class="filmdesc" style="text-align:left;margin-top:12px;margin-left:0;max-width:none">Никакой банальщины: только кино со вкусом и характером.</div><div class="row" style="justify-content:flex-start"><button class="btn primary" onclick="goStart2()">Начать</button><button class="btn ghost" onclick="showFavScreen()">Избранное</button></div>';}
+ app.innerHTML='<div class="filmtitle" style="font-size:19px;text-align:left">Пять вопросов —<br>и мы найдём фильм,<br>который ты запомнишь.</div><div class="filmdesc" style="text-align:left;margin-top:12px;margin-left:0;max-width:none">Никакой банальщины: только кино со вкусом и характером.</div><div class="row" style="justify-content:flex-start"><button class="btn primary" onclick="goStart2()">Начать</button><button class="btn ghost" onclick="showFavScreen()">Избранное</button><button class="btn ghost" onclick="showCatalog()">Каталог</button></div>';}
 function goStart2(){answers={};stage=0;renderQ();}
 function renderQ(){var Q=QUESTIONS[stage];var back_btn=(stage>0?'<button class="qback" aria-label="Назад" onclick="goBack()">&#8592;</button>':'');
  app.innerHTML='<div class="qnum">0'+(stage+1)+' / 05'+back_btn+'</div><div class="bar"><i style="width:'+(stage/QUESTIONS.length*100)+'%"></i></div><div class="question">'+Q.q+'</div><div class="answers">'+Q.a.map(function(t,i){return '<button class="ans" onclick="pick('+i+')">'+t+'</button>'}).join('')+'</div>';}
