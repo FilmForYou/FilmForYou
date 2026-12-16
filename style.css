@@ -173,10 +173,10 @@ html[data-theme="dark"] .snow{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
 .chip{border:1px solid var(--line,#333);background:transparent;color:var(--fg,#eee);border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;transition:all .2s}
 .chip.on{background:var(--acc,#f2c14e);color:#111;border-color:var(--acc,#f2c14e);font-weight:600}
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,140px);gap:14px;justify-content:center}
 .cat-card{background:var(--card,rgba(255,255,255,.04));border:1px solid var(--line,#333);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .2s}
 .cat-card:hover{transform:translateY(-3px)}
-.cat-poster{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.cat-poster{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block}
 .cat-poster-empty{display:flex;align-items:center;justify-content:center;font-size:34px;background:rgba(255,255,255,.05)}
 .cat-info{padding:8px 10px}
 .cat-title{font-size:13px;font-weight:600;line-height:1.25}

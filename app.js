@@ -28,7 +28,7 @@ function getFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY))||[]}catc
 function saveFavs(list){try{localStorage.setItem(FAV_KEY,JSON.stringify(list))}catch(e){}}
 function isFav(t){return getFavs().some(function(x){return x.t===t})}
 function addFav(f){var l=getFavs();if(!l.some(function(x){return x.t===f.t})){l.unshift({t:f.t,y:f.y,g:f.g,iI:f.r&&f.r.iI,iIv:f.r&&f.r.rI,iK:f.r&&f.r.iK,iKv:f.r&&f.r.rK});saveFavs(l);SB.pushFav(l[0]);}}
-function removeFav(t){saveFavs(getFavs().filter(function(x){return x.t!==t}));SB.pullFavs();}
+function removeFav(t){saveFavs(getFavs().filter(function(x){return x.t!==t}));SB.pushFav();}
 
 function toast(msg){
   var t=document.createElement('div');
