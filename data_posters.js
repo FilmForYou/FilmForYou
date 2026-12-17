@@ -174,4 +174,17 @@ var POSTERS={
 "Аватар":"posters/avatar.webp",
 "Чужой":"posters/chuzhoy.webp",
 "Город грехов":"posters/gorod-grehov.webp",
+"Один дома":"posters/odin-doma.webp",
+"Один дома 2: Потерявшийся в Нью-Йорке":"posters/odin-doma-2.webp",
+"Крепкий орешек":"posters/krepkiy-oreshok.webp",
+"Реальная любовь":"posters/realnaya-lyubov.webp",
+"Эльф":"posters/elf.webp",
+"Гремлины":"posters/gremliny.webp",
+"Карнавальная ночь":"posters/karnavalnaya-noch.webp",
+"Поменяться местами":"posters/pomenyatsya-mestami.webp",
+"Рождественская история":"posters/rozhdestvenskaya-istoriya.webp",
+"Полярный экспресс":"posters/polyarnyy-ekspress.webp",
+"Гринч — похититель Рождества":"posters/grinch.webp",
+"Ёлки":"posters/yolki.webp",
+"Счастливого Рождества":"posters/schastlivogo-rozhdestva.webp"
 };

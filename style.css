@@ -188,3 +188,14 @@ html[data-theme="dark"] .snow{display:block}
 .film-body .ratings{margin:8px 0}
 .film-body .filmdesc{margin-top:8px}
 @media(max-width:480px){.film-poster{width:110px}}
+
+/* === NY roulette === */
+.btn.ny-btn{background:linear-gradient(135deg,#c0392b,#8e1b12);color:#fff;border:none}
+.ny-roul{margin-top:14px}
+.ny-window{overflow:hidden;border-radius:14px;background:var(--bg2,#16161a);border:1px solid var(--line,#2a2a30);height:220px}
+.ny-reel{display:flex;flex-direction:column;transition:transform .35s ease}
+.ny-card{height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ny-card img{height:150px;border-radius:10px;object-fit:cover;object-position:center top}
+.ny-pt{font-weight:700;font-size:15px}
+.ny-pu{opacity:.6;font-size:13px}
+.ny-hint{opacity:.65;font-size:13px;margin:10px 0}
