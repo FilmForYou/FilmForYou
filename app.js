@@ -297,26 +297,36 @@ goStart();
 
 /* === NY roulette === */
 function showNyRoulette(){SCREEN='ny';
- var pool=FILMS.filter(function(f){return f.ny});
- var h='<div class="ny-hero"><div class="ny-tree">🎄</div><div class="qnum">Новогодняя рулетка</div><div class="ny-sub">Подберём фильм для новогоднего настроения — '+pool.length+' праздничных историй под ёлку</div><div class="ny-window" id="nyWin"></div><div class="row"><button class="btn primary ny-btn" id="nySpin" onclick="nySpin()">🎄 Крутить</button><button class="btn ghost" onclick="goStart()">Сначала</button></div></div>';
+ var pool=FILMS.filter(function(f){return f.ny}).sort(function(){return Math.random()-.5});
+ var h='<div class="ny-hero"><div class="ny-tree">🎄</div><div class="qnum">Новогодняя рулетка</div><div class="ny-sub">Подберём фильм для новогоднего настроения — '+pool.length+' праздничных историй под ёлку</div><div class="ny-roulette"><div class="ny-pointer">▼</div><div class="ny-track" id="nyTrack">'+nyTrackHTML(pool)+'</div></div><div class="row"><button class="btn primary ny-btn" id="nySpin" onclick="nySpin()">🎄 Крутить</button><button class="btn ghost" onclick="goStart()">Сначала</button></div></div>';
  app.innerHTML=h;
- var w=document.getElementById('nyWin');
- w.innerHTML=pool.map(function(f,i){var u=POSTERS[f.t]||'';return '<div class="ny-card" data-i="'+i+'"><img src="'+u+'" alt="'+esc(f.t)+'" loading="lazy"><div class="ny-pt">'+esc(f.t)+'</div><div class="ny-pu">'+f.y+'</div></div>'}).join('');
+ NYPOOL=pool;
 }
-function nySpin(){var pool=FILMS.filter(function(f){return f.ny});
- var w=document.getElementById('nyWin');var btn=document.getElementById('nySpin');
- if(!w||!btn||!pool.length)return;
+function nyTrackHTML(pool){
+ var seq=[];for(var r=0;r<6;r++)seq=seq.concat(pool);
+ return seq.map(function(f){var u=POSTERS[f.t]||'';return '<div class="ny-cell"><img src="'+u+'" alt="'+esc(f.t)+'" loading="lazy"></div>'}).join('');
+}
+var NYPOOL=[];
+function nySpin(){
+ var track=document.getElementById('nyTrack');var btn=document.getElementById('nySpin');
+ if(!track||!btn)return;
  btn.disabled=true;btn.style.opacity=.5;
- var n=0,steps=22+Math.floor(Math.random()*15),cur=-1;
- var cards=w.children;
- var iv=setInterval(function(){
-  if(cur>=0&&cards[cur])cards[cur].classList.remove('ny-cur');
-  cur=(cur+1)%pool.length;
-  if(cards[cur])cards[cur].classList.add('ny-cur');
-  cards[cur]&&cards[cur].scrollIntoView({block:'nearest',behavior:'smooth'});
-  n++;
-  if(n>=steps){clearInterval(iv);setTimeout(function(){nyShow(pool[cur]);btn.disabled=false;btn.style.opacity=1;},450);}
- },95);
+ var pool=NYPOOL;var n=pool.length;
+ var winner=Math.floor(Math.random()*n);
+ var loops=4+Math.floor(Math.random()*2);
+ var target=loops*n+winner;
+ var cellW=track.children[0]?track.children[0].getBoundingClientRect().width+8:104;
+ var center=track.parentElement.getBoundingClientRect().width/2;
+ var dest=target*cellW+cellW/2-center;
+ track.style.transition='none';track.style.transform='translateX(0)';
+ requestAnimationFrame(function(){
+  track.style.transition='transform 5.5s cubic-bezier(.12,.72,.06,1)';
+  track.style.transform='translateX('+(-dest)+'px)';
+ });
+ setTimeout(function(){
+  nyShow(pool[winner%n]);
+  btn.disabled=false;btn.style.opacity=1;
+ },5700);
 }
 function nyShow(f){var p=PALETTES[hash(f.t)%PALETTES.length];
  var u=POSTERS[f.t]||null;var ph=u?'<img src="'+u+'" alt="'+esc(f.t)+' — постер">':'';
@@ -324,4 +334,4 @@ function nyShow(f){var p=PALETTES[hash(f.t)%PALETTES.length];
  app.innerHTML='<div class="ny-hero"><div class="ny-tree">🎄</div><div class="qnum">Твой новогодний вечер</div><div class="posterwrap"><div class="film" id="fm"><div class="poster" style="background:'+p[0]+';color:'+p[1]+'">'+ph+'<div class="stripes" style="background:'+p[2]+'"></div><div><div class="pt">'+esc(f.t)+'</div><div class="pu">'+f.y+'</div></div><div class="mark">@KULEBAN</div><button class="fav-btn'+(fav?' favd':'')+'" id="favBtn" onclick="toggleFav(this)" data-t="'+esc(f.t)+'" aria-label="В Избранное"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-7.5-4.7-10-9.3C.6 8 2.4 4.6 5.8 4.2c2-.2 3.9.8 4.9 2.4h2.6c1-1.6 2.9-2.6 4.9-2.4 3.4.4 5.2 3.8 3.8 7.5C19.5 16.3 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div><div class="filmtitle">'+esc(f.t)+'</div><div class="filmyear">'+f.y+' · '+esc(f.g)+'</div>'+ratingsRow(f)+'<div class="filmdesc">'+esc(f.d)+'</div><div class="filmwhy">Выпало из новогодней рулетки — под ёлку, мандаринки и плед.</div><div class="row"><button class="btn primary ny-btn" onclick="nySpinBack()">🎄 Ещё раз</button><button class="btn ghost" onclick="goStart()">Сначала</button></div></div></div></div>';
  setTimeout(function(){document.getElementById('fm').classList.add('show')},80);
 }
-function nySpinBack(){showNyRoulette();setTimeout(nySpin,400);}
+function nySpinBack(){showNyRoulette();setTimeout(nySpin,500);}
