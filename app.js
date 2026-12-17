@@ -296,24 +296,26 @@ function unfavItem(it){var t=it.getAttribute('data-t');removeFav(t);it.classList
 goStart();
 
 /* === NY roulette === */
-var NY_SPIN=null;
 function showNyRoulette(){SCREEN='ny';
  var pool=FILMS.filter(function(f){return f.ny});
- var h='<div class="qnum">Новогодняя рулетка</div><div class="ny-roul"><div class="ny-window" id="nyWin"><div class="ny-reel" id="nyReel"></div></div><div class="ny-hint">13 праздничных фильмов — крути и выбирай, что смотреть под ёлкой</div><div class="row"><button class="btn primary ny-btn" id="nySpin" onclick="nySpin()">🎄 Крутить</button><button class="btn ghost" onclick="goStart()">Сначала</button></div></div>';
+ var h='<div class="qnum">Новогодняя рулетка</div><div class="ny-roul"><div class="ny-hint">13 праздничных фильмов — крути и выбирай, что смотреть под ёлкой</div><div class="ny-window" id="nyWin"></div><div class="row"><button class="btn primary ny-btn" id="nySpin" onclick="nySpin()">🎄 Крутить</button><button class="btn ghost" onclick="goStart()">Сначала</button></div></div>';
  app.innerHTML=h;
- var reel=document.getElementById('nyReel');
- reel.innerHTML=pool.map(function(f){var u=POSTERS[f.t]||'';return '<div class="ny-card"><img src="'+u+'" alt="'+esc(f.t)+'" loading="lazy"><div class="ny-pt">'+esc(f.t)+'</div><div class="ny-pu">'+f.y+'</div></div>'}).join('');
+ var w=document.getElementById('nyWin');
+ w.innerHTML=pool.map(function(f,i){var u=POSTERS[f.t]||'';return '<div class="ny-card'+(i===0?' ny-cur':'')+'" data-i="'+i+'"><img src="'+u+'" alt="'+esc(f.t)+'" loading="lazy"><div class="ny-pt">'+esc(f.t)+'</div><div class="ny-pu">'+f.y+'</div></div>'}).join('');
 }
 function nySpin(){var pool=FILMS.filter(function(f){return f.ny});
- var reel=document.getElementById('nyReel');var btn=document.getElementById('nySpin');
- if(!reel||!btn)return;
+ var w=document.getElementById('nyWin');var btn=document.getElementById('nySpin');
+ if(!w||!btn||!pool.length)return;
  btn.disabled=true;btn.style.opacity=.5;
- var i=0,n=0,total=pool.length*2+Math.floor(Math.random()*total);
- var iv=setInterval(function(){n++;i=(i+1)%pool.length;
-  var cards=reel.children;if(cards[i])cards[i].scrollIntoView({behavior:'auto',block:'nearest'});
-  reel.style.transform='translateY('+(-i*100)+'%)';
-  if(n>=total){clearInterval(iv);nyShow(pool[i]);btn.disabled=false;btn.style.opacity=1;}
- },90);
+ var n=0,steps=18+Math.floor(Math.random()*13),cur=-1;
+ var cards=w.children;
+ var iv=setInterval(function(){
+  if(cur>=0&&cards[cur])cards[cur].classList.remove('ny-cur');
+  cur=(cur+1)%pool.length;
+  if(cards[cur])cards[cur].classList.add('ny-cur');
+  n++;
+  if(n>=steps){clearInterval(iv);nyShow(pool[cur]);btn.disabled=false;btn.style.opacity=1;}
+ },110);
 }
 function nyShow(f){var p=PALETTES[hash(f.t)%PALETTES.length];
  var u=POSTERS[f.t]||null;var ph=u?'<img src="'+u+'" alt="'+esc(f.t)+' — постер">':'';
