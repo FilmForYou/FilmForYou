@@ -208,7 +208,7 @@ function showResult(){
   var scored=FILMS.map(function(f){return {f:f,s:score(f)+Math.random()*0.9}});
   if(wildAns!==undefined){
     var matching=scored.filter(function(x){
-      var wt=(x.f.m[4]||[]);
+      var wt=(x.f.m&&x.f.m[4])||[];
       return wt.indexOf(wildAns)>-1;
     });
     if(matching.length>=6){scored=matching;}
