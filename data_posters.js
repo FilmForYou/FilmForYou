@@ -187,4 +187,22 @@ var POSTERS={
 "Гринч — похититель Рождества":"posters/grinch.webp",
 "Ёлки":"posters/yolki.webp",
 "Счастливого Рождества":"posters/schastlivogo-rozhdestva.webp"
+
+,
+"Морозко":"posters/morozko.webp",
+"Чародеи":"posters/charodei.webp",
+"Три толстяка":"posters/tri-tolstyaka.webp",
+"Рождественские Хроники":"posters/rozhdestvenskie-hroniki.webp",
+"Гарри Поттер и философский камень":"posters/garri-potter-1.webp",
+"Хроники Нарнии: Лев, Колдунья и Волшебный Шкаф":"posters/hroniki-narnii.webp",
+"Чарли и шоколадная фабрика":"posters/charli-shokoladnaya-fabrika.webp",
+"Джентльмены удачи":"posters/dzhentlmeny-udachi.webp",
+"Бриллиантовая рука":"posters/brilliantovaya-ruka.webp",
+"Иван Васильевич меняет профессию":"posters/ivan-vasilevich.webp",
+"Собачье сердце":"posters/sobache-serdtse.webp",
+"Операция «Ы» и другие приключения Шурика":"posters/operaciya-y.webp",
+"Наваждение":"posters/navazhdenie.webp",
+"Полярный Экспресс":"posters/polyarnyy-ekspress.webp",
+"Снежная королева":"posters/snezhnaya-koroleva.webp",
+"Ирония судьбы, или С лёгким паром!":"posters/ironiya-sudby.webp"
 };
