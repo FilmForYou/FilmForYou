@@ -197,7 +197,7 @@ function pick(i){answers[QUESTIONS[stage].k]=i; stage++;
  if(stage<QUESTIONS.length){renderQ();} else {showResult();}}
 function goBack(){if(stage>0){stage--;delete answers[QUESTIONS[stage].k];renderQ();}}
 function next(){renderQ();}
-function score(f){var s=0;for(var j=0;j<QUESTIONS.length;j++){var k=QUESTIONS[j].k;var a=answers[k];if(a===undefined)continue;if(f.m[j]&&f.m[j].indexOf(a)>-1){s+=2;if(k==="wild")s+=3;}else if(k==="wild"&&f.m[j]&&f.m[j].length>0){s-=2;}}return s;}
+function score(f){var s=0;if(!f.m)return s;for(var j=0;j<QUESTIONS.length;j++){var k=QUESTIONS[j].k;var a=answers[k];if(a===undefined)continue;if(f.m[j]&&f.m[j].indexOf(a)>-1){s+=2;if(k==="wild")s+=3;}else if(k==="wild"&&f.m[j]&&f.m[j].length>0){s-=2;}}return s;}
 
 function ratingBadge(label,val,cls,url){if(!val)return '';var b='<a class="rb '+cls+'"'+(url?' href="'+url+'" target="_blank" rel="noopener"':'')+'><span class="rb-s">'+label+'</span><span class="rb-v">'+val+'</span></a>';return b;}
 function ratingsRow(f){var r=f.r;if(!r)return '';var h='<div class="ratings">';if(r.rI){h+=ratingBadge('IMDb',r.rI,'rb-imdb',r.iI?'https://www.imdb.com/title/'+r.iI+'/':null);}if(r.rK){h+=ratingBadge('КП',r.rK,'rb-kp',r.iK?'https://www.kinopoisk.ru/film/'+r.iK+'/':null);}h+='</div>';return h;}
