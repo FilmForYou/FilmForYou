@@ -172,7 +172,6 @@ var POSTERS={
 "Довод":"posters/dovod.webp",
 "Оппенгеймер":"posters/oppengeymer.webp",
 "Аватар":"posters/avatar.webp",
-"Чужой":"posters/chuzhoy.webp",
 "Город грехов":"posters/gorod-grehov.webp",
 "Один дома":"posters/odin-doma.webp",
 "Один дома 2: Потерявшийся в Нью-Йорке":"posters/odin-doma-2.webp",
@@ -202,7 +201,6 @@ var POSTERS={
 "Собачье сердце":"posters/sobache-serdtse.webp",
 "Операция «Ы» и другие приключения Шурика":"posters/operaciya-y.webp",
 "Наваждение":"posters/navazhdenie.webp",
-"Полярный Экспресс":"posters/polyarnyy-ekspress.webp",
 "Снежная королева":"posters/snezhnaya-koroleva.webp",
 "Ирония судьбы, или С лёгким паром!":"posters/ironiya-sudby.webp"
 };
